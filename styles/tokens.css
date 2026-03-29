@@ -1,0 +1,108 @@
+/**
+ * Design tokens for JagVet.ai.
+ * What: CSS custom properties for theme-wide visual constants.
+ * Why: Swap palettes or density later without hunting through component CSS.
+ *
+ * Color scheme follows the OS / browser (`prefers-color-scheme`). Shared
+ * tokens live in :root; surface colors switch per scheme.
+ */
+:root {
+    color-scheme: light dark;
+
+    /* Type */
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-display: "Outfit", var(--font-sans);
+    --text-xs: 0.75rem;
+    --text-sm: 0.8125rem;
+    --text-base: 0.9375rem;
+    --text-lg: 1.05rem;
+    --leading-tight: 1.35;
+    --leading-snug: 1.45;
+
+    /* Space & shape */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+    --duration-fast: 140ms;
+    --duration-mid: 240ms;
+    --duration-slow: 420ms;
+
+    /* Layout */
+    --sidebar-width: 260px;
+    --chat-max-width: 720px;
+
+    /* Dark (default + prefers-color-scheme: dark) */
+    --color-bg-deep: #07080f;
+    --color-bg: #0c0e18;
+    --color-bg-elevated: #12152a;
+    --color-bg-muted: #1a1e36;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-strong: rgba(255, 255, 255, 0.16);
+    --color-text: #f2f4ff;
+    --color-text-muted: #9aa3c4;
+    --color-text-subtle: #6b7394;
+    --color-accent: #5ee7df;
+    --color-accent-dim: color-mix(in srgb, var(--color-accent) 18%, transparent);
+    --color-accent-text: #042a28;
+    --color-accent-orb: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    --color-accent-orb-2: rgba(99, 102, 241, 0.08);
+    --color-danger: #ff6b8a;
+    --color-warn: #f5c842;
+    --color-shadow-modal: rgba(0, 0, 0, 0.45);
+    --color-shadow-sidebar-mobile: rgba(0, 0, 0, 0.4);
+    --color-backdrop-scrim: rgba(0, 0, 0, 0.55);
+    --color-spinner-track: color-mix(in srgb, var(--color-accent) 28%, transparent);
+    --focus-ring: 0 0 0 3px var(--color-accent-dim), 0 0 0 5px var(--color-accent);
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
+
+        --color-bg-deep: #e8ecf4;
+        --color-bg: #f1f4fa;
+        --color-bg-elevated: #ffffff;
+        --color-bg-muted: #e2e8f4;
+        --color-border: rgba(15, 23, 42, 0.1);
+        --color-border-strong: rgba(15, 23, 42, 0.16);
+        --color-text: #0f172a;
+        --color-text-muted: #475569;
+        --color-text-subtle: #64748b;
+        --color-accent: #0d9488;
+        --color-accent-dim: color-mix(in srgb, var(--color-accent) 14%, transparent);
+        --color-accent-text: #f0fdfa;
+        --color-accent-orb: color-mix(in srgb, var(--color-accent) 12%, transparent);
+        --color-accent-orb-2: color-mix(in srgb, #6366f1 10%, transparent);
+        --color-danger: #dc2626;
+        --color-warn: #ca8a04;
+        --color-shadow-modal: rgba(15, 23, 42, 0.12);
+        --color-shadow-sidebar-mobile: rgba(15, 23, 42, 0.12);
+        --color-backdrop-scrim: rgba(15, 23, 42, 0.35);
+        --color-spinner-track: color-mix(in srgb, var(--color-accent) 32%, transparent);
+        --focus-ring: 0 0 0 3px var(--color-accent-dim), 0 0 0 5px var(--color-accent);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0.01ms;
+        --duration-mid: 0.01ms;
+        --duration-slow: 0.01ms;
+    }
+}

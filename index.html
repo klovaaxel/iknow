@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="sv">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <meta
+            name="description"
+            content="JagVet.ai — lokal AI-assistent på svenska i webbläsaren. Ingen server, inga API-nycklar."
+        />
+        <title>JagVet.ai</title>
+        <link rel="stylesheet" href="styles/app.css" />
+        <!-- Bare specifiers in transformers.web.js; versions must match @huggingface/transformers deps (see src/llm/engine.js). -->
+        <script type="importmap">
+            {
+                "imports": {
+                    "onnxruntime-web/webgpu": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/ort.webgpu.bundle.min.mjs",
+                    "onnxruntime-common": "https://cdn.jsdelivr.net/npm/onnxruntime-common@1.24.3/dist/esm/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <a class="skip-link" id="skip-link" href="#main-chat">Hoppa till chatten</a>
+
+        <div class="app-shell" id="app-shell" aria-busy="false">
+            <aside class="sidebar" id="sidebar" aria-label="Chattlista">
+                <div>
+                    <h1 class="brand" id="brand-title">JagVet.ai</h1>
+                    <p class="brand-tagline" id="brand-tagline"></p>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-new-chat"></button>
+                <ul class="chat-list" id="chat-list" role="list"></ul>
+                <div class="sidebar-footer">
+                    <p class="privacy-note" id="privacy-sidebar"></p>
+                    <button type="button" class="btn btn-ghost" id="btn-settings"></button>
+                </div>
+            </aside>
+
+            <div class="main-panel">
+                <header class="top-bar">
+                    <button type="button" class="btn btn-ghost is-mobile-only" id="btn-toggle-sidebar" hidden>
+                        Chattar
+                    </button>
+                    <span class="status-pill" id="status-pill" role="status"></span>
+                </header>
+
+                <main class="chat-scroll" id="main-chat" tabindex="-1">
+                    <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+                </main>
+
+                <footer class="composer" id="composer">
+                    <div class="composer-inner">
+                        <label class="visually-hidden" for="message-input">Meddelande</label>
+                        <div class="composer-row">
+                            <div class="composer-field-wrap">
+                                <div class="composer-mirror-layer" aria-hidden="true">
+                                    <pre
+                                        class="composer-mirror-pre"
+                                        id="composer-mirror-pre"
+                                    ><span class="composer-mirror-typed" id="composer-mirror-typed"></span><span class="composer-mirror-ghost" id="composer-mirror-ghost"></span></pre>
+                                </div>
+                                <textarea
+                                    id="message-input"
+                                    class="composer-textarea"
+                                    rows="2"
+                                    autocomplete="off"
+                                    maxlength="8000"
+                                    aria-describedby="composer-inline-hint"
+                                    spellcheck="true"
+                                ></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="btn-send" disabled></button>
+                        </div>
+                        <p class="composer-inline-hint" id="composer-inline-hint"></p>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="modal-benchmark" hidden>
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="benchmark-heading">
+                <h2 id="benchmark-heading"></h2>
+                <p id="benchmark-body"></p>
+                <p class="modal-progress" id="benchmark-progress" role="status" hidden></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-primary" id="btn-benchmark-run"></button>
+                    <button type="button" class="btn btn-ghost" id="btn-benchmark-skip"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="modal-no-gpu" hidden>
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nogpu-heading">
+                <h2 id="nogpu-heading"></h2>
+                <p id="nogpu-body"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-primary" id="btn-nogpu-close"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="modal-settings" hidden>
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+                <h2 id="settings-heading"></h2>
+                <div class="field">
+                    <label for="tier-override" id="settings-profile-label"></label>
+                    <select id="tier-override" aria-describedby="settings-tier-hint">
+                        <option value=""></option>
+                        <option value="low">low</option>
+                        <option value="medium">medium</option>
+                        <option value="high">high</option>
+                    </select>
+                </div>
+                <p class="privacy-note" id="settings-tier-hint"></p>
+                <details class="settings-advanced" id="settings-advanced">
+                    <summary class="settings-advanced-summary" id="settings-advanced-summary"></summary>
+                    <div class="settings-advanced-body">
+                        <p class="privacy-note settings-tier-status" id="settings-tier-status"></p>
+                        <button type="button" class="btn btn-ghost btn-full" id="btn-rerun-benchmark"></button>
+                        <p class="privacy-note" id="settings-rerun-hint"></p>
+                    </div>
+                </details>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-primary" id="btn-settings-save"></button>
+                    <button type="button" class="btn btn-ghost" id="btn-settings-close"></button>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" src="src/main.js"></script>
+    </body>
+</html>
